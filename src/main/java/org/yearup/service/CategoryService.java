@@ -19,7 +19,8 @@ public class CategoryService
     public List<Category> getAllCategories()
     {
         // get all categories
-        return null;
+        List<Category> categories = categoryRepository.findAll();
+        return categories;
     }
 
     public Category getById(int categoryId)
