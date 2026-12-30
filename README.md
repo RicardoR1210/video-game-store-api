@@ -157,13 +157,7 @@ a 400 Bad Request response.
 
 ![Empty Cart](screenshots/empty-cart.png)
 
-### Database Records
 
-Orders and order line items are stored in MySQL.
-
-![Order Records](screenshots/order-records.png)
-
----
 
 ## 🔗 API Endpoints
 
@@ -251,7 +245,6 @@ return savedOrder;
 This section challenged me to combine multiple concepts that I
 learned throughout the program.
 
-- Object-oriented programming
 - Dependency injection
 - Enhanced for-each loops
 - HashMaps and collections
