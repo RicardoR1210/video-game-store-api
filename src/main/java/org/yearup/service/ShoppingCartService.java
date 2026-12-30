@@ -13,25 +13,21 @@ import org.yearup.repository.ShoppingCartRepository;
 import java.util.List;
 
 @Service
-public class ShoppingCartService
-{
+public class ShoppingCartService {
     // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService)
-    {
+    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService) {
         this.shoppingCartRepository = shoppingCartRepository;
         this.productService = productService;
     }
 
-    public ShoppingCart getByUserId(int userId)
-    {
+    public ShoppingCart getByUserId(int userId) {
         // load the user's cart rows, look up each product, and build the ShoppingCart
         ShoppingCart cart = new ShoppingCart();
         List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
-        for (CartItem item : cartItems)
-        {
+        for (CartItem item : cartItems) {
             Product product = productService.getById(item.getProductId());
             ShoppingCartItem cartItem = new ShoppingCartItem();
             cartItem.setProduct(product);
@@ -41,30 +37,33 @@ public class ShoppingCartService
         }
         return cart;
     }
-    public ShoppingCart addProduct(int userId, int productId){
+
+    public ShoppingCart addProduct(int userId, int productId) {
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if (cartItem == null){
+        if (cartItem == null) {
             cartItem = new CartItem();
             cartItem.setUserId(userId);
             cartItem.setProductId(productId);
             cartItem.setQuantity(1);
-        }else{
+        } else {
             cartItem.setQuantity(cartItem.getQuantity() + 1);
         }
-            shoppingCartRepository.save(cartItem);
-            return getByUserId(userId);
+        shoppingCartRepository.save(cartItem);
+        return getByUserId(userId);
     }
-    public ShoppingCart updateQuantity(int userId, int productId, int quantity){
+
+    public ShoppingCart updateQuantity(int userId, int productId, int quantity) {
         CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if(cartItem != null){
+        if (cartItem != null) {
             cartItem.setQuantity(quantity);
             shoppingCartRepository.save(cartItem);
         }
         return getByUserId(userId);
 
     }
+
     @Transactional
-    public ShoppingCart clearCart(int userId){
+    public ShoppingCart clearCart(int userId) {
         shoppingCartRepository.deleteByUserId(userId);
         return getByUserId(userId);
     }

@@ -26,13 +26,14 @@ public class OrderController {
         this.orderService = orderService;
         this.userService = userService;
     }
+
     @PostMapping
     public ResponseEntity<Order> checkout(Principal principal) {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
         Order savedOrder = orderService.checkout(userId);
-        if(savedOrder == null)
+        if (savedOrder == null)
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedOrder);
     }

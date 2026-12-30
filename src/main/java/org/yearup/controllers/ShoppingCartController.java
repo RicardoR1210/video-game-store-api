@@ -19,8 +19,7 @@ import java.security.Principal;
 @RequestMapping("cart")
 @CrossOrigin
 @PreAuthorize("isAuthenticated()")
-public class ShoppingCartController
-{
+public class ShoppingCartController {
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
     private UserService userService;
@@ -32,11 +31,9 @@ public class ShoppingCartController
     }
 
 
-
     // each method in this controller requires a Principal object as a parameter
     @GetMapping
-    public ShoppingCart getCart(Principal principal)
-    {
+    public ShoppingCart getCart(Principal principal) {
         // get the currently logged in username
         String userName = principal.getName();
         // find database user by username
@@ -47,37 +44,34 @@ public class ShoppingCartController
         return shoppingCartService.getByUserId(userId);
     }
 
-    // add a POST method to add a product to the cart - the url should be
     // https://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
     @PostMapping("products/{productId}")
-    public ResponseEntity<ShoppingCart> addProduct(Principal principal, @PathVariable("productId") int productId){
+    public ResponseEntity<ShoppingCart> addProduct(Principal principal, @PathVariable("productId") int productId) {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
-        ShoppingCart saved = shoppingCartService.addProduct(userId,productId);
+        ShoppingCart saved = shoppingCartService.addProduct(userId, productId);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
 
     }
 
 
-
-    // add a PUT method to update an existing product in the cart - the url should be
     // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
     @PutMapping("products/{productId}")
-    public ShoppingCart updateProduct(Principal principal, @PathVariable int productId, @RequestBody ShoppingCartItem item){
+    public ShoppingCart updateProduct(Principal principal, @PathVariable int productId, @RequestBody ShoppingCartItem item) {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
-        return shoppingCartService.updateQuantity(userId,productId,item.getQuantity());
+        return shoppingCartService.updateQuantity(userId, productId, item.getQuantity());
     }
 
 
     // add a DELETE method to clear all products from the current users cart
     // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
     @DeleteMapping
-    public ShoppingCart deleteCart(Principal principal){
+    public ShoppingCart deleteCart(Principal principal) {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
