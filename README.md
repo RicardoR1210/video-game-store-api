@@ -1,7 +1,5 @@
 # 🎮 Video Game Store API
-
-**Developer:** Ricardo Rios  
-**Program:** Year Up United  
+ 
 **Project:** Capstone 3 – E-Commerce API and Site
 
 ## 📖 Project Overview
@@ -9,9 +7,7 @@
 The Video Game Store API is a RESTful e-commerce backend built using
 Java, Spring Boot, and MySQL.
 
-For this project, I assumed the role of a backend developer working
-with an existing e-commerce application. My responsibilities included
-fixing existing bugs, implementing new features, managing database
+ My responsibilities included fixing existing bugs, implementing new features, managing database
 operations, and testing API endpoints.
 
 I successfully completed all five development phases, including the
@@ -87,22 +83,7 @@ optional features and bonus shopping cart functionality.
 
 ---
 
-## 🏗️ Application Architecture
 
-The application follows a layered architecture that separates
-responsibilities between different components.
-
-```mermaid
-flowchart TD
-    A[Website or Insomnia] --> B[Controller]
-    B --> C[Service]
-    C --> D[Repository]
-    D --> E[(MySQL Database)]
-    E --> D
-    D --> C
-    C --> B
-    B --> A
-```
 
 | Layer | Responsibility |
 |---|---|
@@ -211,7 +192,6 @@ a 400 Bad Request response.
 |---|---|---|
 | POST | `/orders` | Complete checkout |
 
-Shopping cart, profile, and order endpoints require authentication.
 
 ---
 
