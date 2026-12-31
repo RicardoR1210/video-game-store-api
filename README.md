@@ -10,9 +10,6 @@ Java, Spring Boot, and MySQL.
  My responsibilities included fixing existing bugs, implementing new features, managing database
 operations, and testing API endpoints.
 
-I successfully completed all five development phases, including the
-optional features and bonus shopping cart functionality.
-
 ![Homepage](screenshots/homepage.png)
 
 ---
