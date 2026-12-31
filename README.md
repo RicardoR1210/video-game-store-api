@@ -186,7 +186,7 @@ a 400 Bad Request response.
 | GET | `/profile` | Retrieve profile |
 | PUT | `/profile` | Update profile |
 
-### Orders
+### Checkout
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -242,61 +242,6 @@ is cleared.
 I also used the `@Transactional` annotation on the checkout method
 to allow database operations to roll back if a runtime exception
 occurs during checkout.
-
----
-
-## 🐛 Challenges and Solutions
-
-### Challenge 1 – Missing Products
-
-The product search endpoint returned only featured products,
-even when customers did not specify any search filters.
-
-| Measurement | Before Fix | After Fix |
-|---|---:|---:|
-| Featured products | 24 | 24 |
-| Non-featured products | 0 | 38 |
-| Total products | 24 | 62 |
-
-**Solution**
-
-I identified an unnecessary stream filter that excluded
-non-featured products.
-
-```java
-.filter(Product::isFeatured)
-```
-
-I removed the filter and created a regression test to verify
-that both featured and non-featured products were returned.
-
-### Challenge 2 – Product Stock Updates
-
-Administrators could update product information, but inventory
-quantities remained unchanged.
-
-**Solution**
-
-I discovered that the stock setter was missing from the product
-update method.
-
-```java
-existing.setStock(product.getStock());
-```
-
-I added the missing setter and created a unit test to verify
-that the stock quantity updated correctly.
-
-### Challenge 3 – Checkout and Database Relationships
-
-The checkout process required combining information from
-multiple services and database tables.
-
-**Solution**
-
-I created Order and OrderLineItem entities and used the generated
-order ID to establish the relationship between an order and
-its purchased products.
 
 ---
 
@@ -409,11 +354,8 @@ the application's existing structure.
 ## 🔮 Future Improvements
 
 - Display shopping cart totals on the frontend.
-- Implement a frontend checkout button.
 - Add customer order history.
-- Add inventory validation during checkout.
 - Implement low-stock notifications.
-- Expand automated test coverage.
 - Add product reviews and ratings.
 
 ---
